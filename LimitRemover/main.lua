@@ -75,9 +75,9 @@ DCT.on("mods_loaded", function()
   for _, g in ipairs(st and st.groups or {}) do
     states[#states + 1] = string.format("%s=%s%s", g.file, g.state, g.error and (" (" .. g.error .. ")") or "")
   end
-  DCT.log("settings: zone=%s reach=%dm ground=%s overlap=%s walls=%s caps=%s x%s unlock_all=%s | code patches approved=%s %s",
+  DCT.log("settings: zone=%s reach=%dm ground=%s overlap=%s walls=%s caps=%s %s unlock_all=%s | code patches approved=%s %s",
     tostring(cfg.build_zone), cfg.reach_m, tostring(cfg.ground), tostring(cfg.overlap),
-    tostring(cfg.wall_rules), tostring(cfg.caps), tostring(cfg.cap_factor), tostring(cfg.unlock_all),
+    tostring(cfg.wall_rules), tostring(cfg.caps), cfg.cap_max and "max" or ("x" .. tostring(cfg.cap_factor)), tostring(cfg.unlock_all),
     tostring(st and st.approved), table.concat(states, ", "))
 end)
 
@@ -97,13 +97,19 @@ DCT.test("tweaks follow the settings", function(check)
   check.equal(#all_off, 1, "only reach is left")
   local n = #limits.tweaks(limits.DEFAULTS)
   check.equal(n, 5 + #limits.CAPS, "defaults give zone (2), reach, ground, overlap and caps")
+  local maxed = limits.tweaks({ caps = true, cap_max = true })
+  check.equal(maxed[#maxed].set.RunMaxRacks, limits.INT_MAX, "cap_max sets ints to the maximum")
+  local factor = limits.tweaks({ caps = true, cap_max = false, cap_factor = 5 })
+  check.equal(factor[#factor].mul.RunMaxRacks, 5, "without cap_max the factor is used")
 end)
 
 DCT.test("array tweaks follow the settings", function(check)
   local counts = { sizes = 9, gens = 6, unlocks = 100 }
   local t = limits.array_tweaks(limits.DEFAULTS, counts)
   check.equal(#t, 2, "caps: sizes and generations")
-  check.equal(t[1].mul["Sizes[9].MaxRacks"], limits.DEFAULTS.cap_factor, "last size is multiplied")
+  check.equal(t[1].set["Sizes[9].MaxRacks"], limits.INT_MAX, "last size is at the maximum")
+  local f = limits.array_tweaks({ caps = true, cap_max = false, cap_factor = 5 }, counts)
+  check.equal(f[1].mul["Sizes[9].MaxRacks"], 5, "or multiplied without cap_max")
   check.equal(#limits.array_tweaks({ caps = false }, counts), 0, "nothing without caps")
   local u = limits.array_tweaks({ caps = false, unlock_all = true }, counts)
   check.equal(#u, 3, "unlock_all: unlocks, sizes, generations")

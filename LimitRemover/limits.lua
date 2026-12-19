@@ -9,6 +9,7 @@ M.DEFAULTS = {
   wall_rules = false,    -- wall-hung things and wall shelves don't need a wall
   caps = true,           -- raise the game's caps (projects, contracts, cables, racks per project, ...)
   cap_factor = 10,       -- how much the caps are multiplied by
+  cap_max = true,        -- caps set to the largest value instead (2,147,483,647; cable length 10,000 km)
   unlock_all = false,    -- buildables, project sizes and model generations need no company level
 }
 
@@ -25,7 +26,12 @@ M.ARRAY_LEVELS = {
   { "gens", "all:DCTModelCatalog", "Generations", "RequiredLevel" },
 }
 
--- Caps of the game, multiplied by cap_factor. target, property, what the player sees when it is reached.
+-- The largest value of an int32 property; MaxCableLength is a float in cm, so it gets 1e9 (10,000 km).
+M.INT_MAX = 2147483647
+M.FLOAT_MAX = 1e9
+
+-- Caps of the game, multiplied by cap_factor (or set to the maximum with cap_max).
+-- target, property, what the player sees when it is reached, true if the property is a float.
 M.CAPS = {
   { "all:DCTProjectManagerComponent", "MaxActiveProjects", "At most {0} projects at the same time" },
   { "settings:DCTCloudSettings", "MaxContracts", "At most {0} contracts at once" },
@@ -33,7 +39,7 @@ M.CAPS = {
   { "settings:DCTBladeSettings", "MaxBlueprints", "{0} blueprints at most - delete one first" },
   { "settings:DCTCableSettings", "MaxPoints", "Max. {0} points per cable" },
   { "settings:DCTCableSettings", "MaxSplitterStages", "Too many in a row: ... a line takes {1}" },
-  { "all:DCTHardwareCatalog", "MaxCableLength", "Cable too short for this route: {0} (max. {1})" },
+  { "all:DCTHardwareCatalog", "MaxCableLength", "Cable too short for this route: {0} (max. {1})", true },
   { "settings:DCTSupplySettings", "MaxItemsPerOrder", "items per order" },
   { "settings:DCTBotSettings", "MaxTargets", "machines per bot" },
   { "settings:DCTBotSettings", "HubMaxTargets", "machines per bot hub" },
@@ -87,7 +93,11 @@ function M.tweaks(cfg)
   if cfg.overlap then
     add({ target = DEFS, set = { ["Placement.bCheckOverlap"] = false } })
   end
-  if cfg.caps and cfg.cap_factor > 1 then
+  if cfg.caps and cfg.cap_max then
+    for _, c in ipairs(M.CAPS) do
+      add({ target = c[1], set = { [c[2]] = c[4] and M.FLOAT_MAX or M.INT_MAX } })
+    end
+  elseif cfg.caps and cfg.cap_factor > 1 then
     for _, c in ipairs(M.CAPS) do
       add({ target = c[1], mul = { [c[2]] = cfg.cap_factor } })
     end
@@ -112,7 +122,8 @@ function M.array_tweaks(cfg, counts)
       if next(vals) then out[#out + 1] = { target = target, [op] = vals } end
     end
   end
-  if cfg.caps and cfg.cap_factor > 1 then per_entry(M.ARRAY_CAPS, "mul", cfg.cap_factor) end
+  if cfg.caps and cfg.cap_max then per_entry(M.ARRAY_CAPS, "set", M.INT_MAX)
+  elseif cfg.caps and cfg.cap_factor > 1 then per_entry(M.ARRAY_CAPS, "mul", cfg.cap_factor) end
   if cfg.unlock_all then per_entry(M.ARRAY_LEVELS, "clamp", { 0, 1 }) end
   return out
 end

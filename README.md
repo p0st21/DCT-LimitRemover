@@ -14,7 +14,7 @@ A mod for **DataCenter Tycoon** that removes build limits and raises the game's 
 | "Needs solid ground", "Ground is too steep" | Off | `ground` (on) |
 | "Space is blocked" from the build system | Off: things can be placed inside each other | `overlap` (**on**) |
 | "It needs a wall behind it" | Wall-hung things and wall shelves stand anywhere | `wall_rules` (**off**) |
-| Projects at once, racks per project size ("{0} projects use at most {1} racks"), racks per training run and Project AGI run, contracts, blades, blueprint slots of blades, points and length of a cable, junctions in a row, items per order, machines per bot | Multiplied | `caps` (on), `cap_factor` (10) |
+| Projects at once, racks per project size ("{0} projects use at most {1} racks"), racks per training run and Project AGI run, contracts, blades, blueprint slots of blades, points and length of a cable, junctions in a row, items per order, machines per bot | Set to 2,147,483,647 (cable length 10,000 km), or multiplied | `caps` (on), `cap_max` (on), `cap_factor` (10, used when `cap_max` is off) |
 | "{0} unlocks at level {1}" for buildables, project sizes and model generations | Everything from level 1 | `unlock_all` (**off**) |
 
 **Hard-coded limits** (code patches, see below):
@@ -24,7 +24,9 @@ A mod for **DataCenter Tycoon** that removes build limits and raises the game's 
 | "Too many racks picked": at most 64 racks for a project or run (the Frontier size alone allows 96) | No cap |
 | "That area is too big (at most 60 m a side)" when selling or copying an area | No cap |
 | "Too far away from that area": selling or copying an area needs you within half its size + 35 m (`area_reach.json`) | No distance limit |
-| "Too much for one blueprint": at most 160 things | No cap |
+| "Too much for one blueprint": at most 160 things when recording | No cap |
+| "This blueprint can't be read" when pasting more than 160 things or 640 cables (`blueprint_paste.json`) | Up to 2,147,483,647 of each |
+| "Too far away from that spot": pasting needs you within the blueprint's radius + 30 m (`blueprint_paste.json`) | No distance limit |
 | "The blueprint list is full": at most 200 blueprints | No cap |
 | Room for the service kit, the sockets, a free cell behind, room in front of the parcel station | Off |
 | "Can't stack here": at most 6 things in one stack (`stacking.json`) | No cap (the ceiling still stops a stack) |
@@ -59,6 +61,7 @@ Change them in the launcher's settings window, or in `DCTMods\LimitRemover\confi
 
 - Some values are read by the game only when a save loads: load your save again after changing a setting.
 - `overlap` and `space_blocked.json` let things clip into each other: turn `overlap` off and delete the file to keep the rule. `wall_rules` can give floating objects, so it is off by default.
+- `cap_max` sets values the game was never built for. If something behaves oddly (a counter, a menu, a slow game), turn `cap_max` off: the caps are then multiplied by `cap_factor` instead.
 - Code patches can stop matching after a game update. The ModKit then skips them and writes the reason to the log.
 
 ## Co-op

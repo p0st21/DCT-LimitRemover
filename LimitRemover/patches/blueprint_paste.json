@@ -1,0 +1,37 @@
+{
+  // Found with Ghidra in AITycoon-Win64-Shipping.exe (game build of 2026-12-18).
+  // Pasting a blueprint (0x144e27350) refuses it as "This blueprint can't be read" unless it has 1..160 things
+  // (count-1 <= 159, checked twice) and at most 640 cables; "Too far away from that spot" if you stand more than
+  // the blueprint's radius + 30 m away. These raise the counts to 2,147,483,647 (the largest int) and remove the
+  // distance check.
+  "patches": [
+    {
+      "name": "Paste blueprints with up to 2,147,483,647 things",
+      "find":    "41 81 FC 9F 00 00 00 40 0F 96 C7",
+      "offset":  3,
+      "expect":  "9F 00 00 00",
+      "replace": "FE FF FF 7F"
+    },
+    {
+      "name": "Paste blueprints with up to 2,147,483,647 things (second check)",
+      "find":    "41 81 FC 9F 00 00 00 0F 87",
+      "offset":  3,
+      "expect":  "9F 00 00 00",
+      "replace": "FE FF FF 7F"
+    },
+    {
+      "name": "Paste blueprints with up to 2,147,483,647 cables (was 640)",
+      "find":    "41 81 7D 40 80 02 00 00 45 8B C7",
+      "offset":  4,
+      "expect":  "80 02 00 00",
+      "replace": "FF FF FF 7F"
+    },
+    {
+      "name": "No distance limit for pasting a blueprint",
+      "find":    "66 0F 51 C0 66 0F 2F C6 0F 87",
+      "offset":  8,
+      "expect":  "0F 87",
+      "replace": "0F 80"
+    }
+  ]
+}
