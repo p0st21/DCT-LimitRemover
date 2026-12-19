@@ -93,10 +93,10 @@ DCT.test("settings are cleaned", function(check)
 end)
 
 DCT.test("tweaks follow the settings", function(check)
-  local all_off = limits.tweaks({ build_zone = false, ground = false, caps = false })
+  local all_off = limits.tweaks({ build_zone = false, ground = false, overlap = false, caps = false })
   check.equal(#all_off, 1, "only reach is left")
   local n = #limits.tweaks(limits.DEFAULTS)
-  check.equal(n, 4 + #limits.CAPS, "defaults give zone (2), reach, ground and caps")
+  check.equal(n, 5 + #limits.CAPS, "defaults give zone (2), reach, ground, overlap and caps")
 end)
 
 DCT.test("array tweaks follow the settings", function(check)

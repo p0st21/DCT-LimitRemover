@@ -3,7 +3,7 @@
   "name": "Limit Remover",
   "version": "0.1.0",
   "author": "p0st21",
-  "description": "Removes build limits: build outside the build area, from further away and without solid ground; optionally inside other objects, without a wall and without level locks. Raises the game's caps: projects, racks per project and training run, contracts, blades, cable points, length and junctions, bots. With approval in code_patches.txt it also removes hard-coded limits: 64 racks per project, 60 m areas, 160 things per blueprint, 200 blueprints, the 6-high stack limit, rack tiers for parts, keep-clear zones (reactors, freight dock, parcel station, fixtures), the workstation walkway rule and the clearance rules (service kit room, sockets, free cell behind).",
+  "description": "Removes build limits: build outside the build area, from further away and without solid ground and inside other objects; optionally without a wall and without level locks. Raises the game's caps: projects, racks per project and training run, contracts, blades, cable points, length and junctions, bots. With approval in code_patches.txt it also removes hard-coded limits: 64 racks per project, 60 m areas, 160 things per blueprint, 200 blueprints, the game's 'Space is blocked' checks, the 6-high stack limit, rack tiers for parts, keep-clear zones (reactors, freight dock, parcel station, fixtures), the workstation walkway rule and the clearance rules (service kit room, sockets, free cell behind).",
   "min_modkit": "0.8.4",
   "multiplayer": "any",
   "settings": [
@@ -11,7 +11,7 @@
     { "key": "reach_m", "type": "number", "default": 30, "min": 5, "max": 500, "step": 5, "unit": "m",
       "label": { "en": "Build reach" }, "help": { "en": "Only raises the game's reach, never lowers it." } },
     { "key": "ground", "type": "bool", "default": true, "label": { "en": "No solid ground needed" } },
-    { "key": "overlap", "type": "bool", "default": false, "label": { "en": "Place things inside each other" },
+    { "key": "overlap", "type": "bool", "default": true, "label": { "en": "Place things inside each other" },
       "help": { "en": "Turns off the 'Space is blocked' check. Things can then clip into walls and each other." } },
     { "key": "wall_rules", "type": "bool", "default": false, "label": { "en": "No wall needed" },
       "help": { "en": "Wall-hung things and wall shelves can stand anywhere." } },

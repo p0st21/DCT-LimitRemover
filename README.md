@@ -12,7 +12,7 @@ A mod for **DataCenter Tycoon** that removes build limits and raises the game's 
 | "Outside of the build area" | Build anywhere | `build_zone` (on) |
 | "Too far away" when building | Reach of up to 500 m | `reach_m` (30 m) |
 | "Needs solid ground", "Ground is too steep" | Off | `ground` (on) |
-| "Space is blocked" | Off: things can be placed inside each other | `overlap` (**off**) |
+| "Space is blocked" from the build system | Off: things can be placed inside each other | `overlap` (**on**) |
 | "It needs a wall behind it" | Wall-hung things and wall shelves stand anywhere | `wall_rules` (**off**) |
 | Projects at once, racks per project size ("{0} projects use at most {1} racks"), racks per training run and Project AGI run, contracts, blades, blueprint slots of blades, points and length of a cable, junctions in a row, items per order, machines per bot | Multiplied | `caps` (on), `cap_factor` (10) |
 | "{0} unlocks at level {1}" for buildables, project sizes and model generations | Everything from level 1 | `unlock_all` (**off**) |
@@ -30,6 +30,7 @@ A mod for **DataCenter Tycoon** that removes build limits and raises the game's 
 | "Keep {0} clear around the {1}", "Too close to another reactor", "Keep the freight dock clear", "Keep the parcel station clear", "Keep {0} clear" (`keep_clear.json`) | Off |
 | "Keep the walkway to {0} free", "No walkway to the seat" for workstations (`walkway.json`) | Off: staff may not reach a seat you block |
 | "{0} needs a tier {1} rack" (`part_tier.json`) | Any part fits any rack (a rack still only takes the kinds of part it has slots for) |
+| "Space is blocked" from the game's own checks (`space_blocked.json`) | Off: things can be placed inside each other |
 
 ## Requirements
 
@@ -55,7 +56,7 @@ Change them in the launcher's settings window, or in `DCTMods\LimitRemover\confi
 ## Known limits
 
 - Some values are read by the game only when a save loads: load your save again after changing a setting.
-- `overlap` and `wall_rules` can give odd results (clipping, floating objects). That is why they are off by default.
+- `overlap` and `space_blocked.json` let things clip into each other: turn `overlap` off and delete the file to keep the rule. `wall_rules` can give floating objects, so it is off by default.
 - Code patches can stop matching after a game update. The ModKit then skips them and writes the reason to the log.
 
 ## Co-op

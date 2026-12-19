@@ -1,0 +1,24 @@
+{
+  // Found with Ghidra in AITycoon-Win64-Shipping.exe (game build of 2026-12-18).
+  // "Space is blocked" comes from three places. The build plugin's own overlap test is a data flag
+  // (Placement.bCheckOverlap, the "overlap" setting). These patches remove the game's two:
+  //   first check of the placement chain 0x144e05310 (0x1451380b0, other things' bounds in the cell):
+  //     JZ <fail> (0F 84 rel32) -> 6-byte NOP
+  //   box test in 0x144dfe7f0 (adds "Space is blocked" to a list of problems): last JC <free> (72) -> JMP (EB)
+  "patches": [
+    {
+      "name": "No 'Space is blocked' (placement check)",
+      "find":    "48 8B F2 E8 ?? ?? ?? ?? 48 8D 4D E8 E8 ?? ?? ?? ?? 48 8B 4D E8 84 C0 0F 84 ?? ?? ?? ?? 48 85 C9",
+      "offset":  23,
+      "expect":  "0F 84 C0 00 00 00",
+      "replace": "66 0F 1F 44 00 00"
+    },
+    {
+      "name": "No 'Space is blocked' (box test)",
+      "find":    "66 0F 2F 40 10 72 ?? 4C 8D 0D ?? ?? ?? ?? 4C 8D 05",
+      "offset":  5,
+      "expect":  "72",
+      "replace": "EB"
+    }
+  ]
+}
