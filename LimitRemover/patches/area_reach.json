@@ -1,0 +1,13 @@
+{
+  // Found with Ghidra in AITycoon-Win64-Shipping.exe (game build of 2026-12-18).
+  // "Too far away from that area": the server sells or copies an area only if the player stands within
+  // half its size + 35 m of its centre (0x144eb5200): SQRTPD; COMISD XMM0,XMM4; JA <too far>.
+  // JA (0F 87) -> JO (0F 80): COMISD always clears the overflow flag, so the jump never fires.
+  "patches": [ {
+    "name": "No distance limit for selling or copying an area",
+    "find":    "66 0F 51 C2 66 0F 2F C4 0F 87 ?? ?? ?? ?? 48 8D 4D 00",
+    "offset":  8,
+    "expect":  "0F 87",
+    "replace": "0F 80"
+  } ]
+}

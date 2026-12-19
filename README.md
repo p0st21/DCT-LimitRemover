@@ -23,10 +23,12 @@ A mod for **DataCenter Tycoon** that removes build limits and raises the game's 
 |---|---|
 | "Too many racks picked": at most 64 racks for a project or run (the Frontier size alone allows 96) | No cap |
 | "That area is too big (at most 60 m a side)" when selling or copying an area | No cap |
+| "Too far away from that area": selling or copying an area needs you within half its size + 35 m (`area_reach.json`) | No distance limit |
 | "Too much for one blueprint": at most 160 things | No cap |
 | "The blueprint list is full": at most 200 blueprints | No cap |
 | Room for the service kit, the sockets, a free cell behind, room in front of the parcel station | Off |
 | "Can't stack here": at most 6 things in one stack (`stacking.json`) | No cap (the ceiling still stops a stack) |
+| Selecting an area (blueprint, copy, sell) takes at most 8 levels of a stack, so a taller stack gives "Nothing here can be sold right now" (`stack_select.json`) | Whole stacks: they sell and copy |
 | "Keep {0} clear around the {1}", "Too close to another reactor", "Keep the freight dock clear", "Keep the parcel station clear", "Keep {0} clear" (`keep_clear.json`) | Off |
 | "Keep the walkway to {0} free", "No walkway to the seat" for workstations (`walkway.json`) | Off: staff may not reach a seat you block |
 | "{0} needs a tier {1} rack" (`part_tier.json`) | Any part fits any rack (a rack still only takes the kinds of part it has slots for) |

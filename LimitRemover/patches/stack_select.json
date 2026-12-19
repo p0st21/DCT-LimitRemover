@@ -1,0 +1,13 @@
+{
+  // Found with Ghidra in AITycoon-Win64-Shipping.exe (game build of 2026-12-18).
+  // Selecting an area (blueprint, copy, sell) takes the things on the floor, then what sits on them one level at a
+  // time, and stops after 8 levels (0x144e25fa0): INC EAX; CMP EAX,8; JLE <next level>.
+  // JLE (0F 8E rel32) -> NOP; JMP (90 E9 rel32), same target. The loop still ends when a level adds nothing.
+  "patches": [ {
+    "name": "Select whole stacks in an area (no 8-level cap)",
+    "find":    "FF C0 89 44 24 ?? 83 F8 08 0F 8E ?? ?? ?? ?? 4C 8B 6C 24",
+    "offset":  9,
+    "expect":  "0F 8E",
+    "replace": "90 E9"
+  } ]
+}
