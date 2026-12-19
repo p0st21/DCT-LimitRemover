@@ -1,0 +1,13 @@
+{
+  // Found with Ghidra in AITycoon-Win64-Shipping.exe (game build of 2026-12-18).
+  // The game's clearance rule (service kit room, sockets, a free cell behind, room in front of the parcel station)
+  // returns "no problem" early for snap placements. This makes that early exit unconditional:
+  //   JZ <no problem>  (0F 84 rel32)  ->  NOP; JMP <no problem>  (90 E9 rel32), same target.
+  "patches": [ {
+    "name": "No clearance rules (service kit, sockets, free cell behind, parcel station)",
+    "find":    "48 89 44 24 78 4C 39 6C 24 48 0F 84 ?? ?? ?? ?? 48 85 C0 0F 84 ?? ?? ?? ?? 41 80 7C 24 70 02",
+    "offset":  10,
+    "expect":  "0F 84",
+    "replace": "90 E9"
+  } ]
+}

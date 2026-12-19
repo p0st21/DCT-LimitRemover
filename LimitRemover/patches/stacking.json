@@ -1,0 +1,12 @@
+{
+  // Found with Ghidra in AITycoon-Win64-Shipping.exe (game build of 2026-12-18).
+  // Stacking allows at most 6 things in one stack ("Can't stack here"): CMP EAX,5; JLE <ok> in 0x144d36ca0.
+  // This makes the jump unconditional: JLE (7E) -> JMP (EB). The ceiling check above the stack stays.
+  "patches": [ {
+    "name": "No stack height limit (6)",
+    "find":    "83 F8 05 7E ?? 4C 8B 6D 98 4C 8D 0D",
+    "offset":  3,
+    "expect":  "7E",
+    "replace": "EB"
+  } ]
+}

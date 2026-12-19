@@ -1,0 +1,27 @@
+{
+  // Blueprints: at most 160 things in one blueprint ("Too much for one blueprint") and at most 200 blueprints in the
+  // library ("The blueprint list is full"). Each check jumps to "ok" while under the limit; make those jumps
+  // unconditional.
+  "patches": [
+    {
+      "name": "No 160-thing cap per blueprint",
+      "find":    "41 81 7F 30 A0 00 00 00 0F 8E ?? ?? ?? ?? 0F 57 C0",
+      "offset":  8, "expect": "0F 8E", "replace": "90 E9"
+    },
+    {
+      "name": "No 200-blueprint cap (save)",
+      "find":    "81 B8 A0 00 00 00 C8 00 00 00 7C ?? 48 8D 4C 24 20",
+      "offset":  10, "expect": "7C", "replace": "EB"
+    },
+    {
+      "name": "No 200-blueprint cap (import)",
+      "find":    "81 B8 A0 00 00 00 C8 00 00 00 7C ?? 48 8D 4C 24 40",
+      "offset":  10, "expect": "7C", "replace": "EB"
+    },
+    {
+      "name": "No 200-blueprint cap (add)",
+      "find":    "81 B9 A0 00 00 00 C8 00 00 00 48 8B FA 4C 8B F1 7C",
+      "offset":  16, "expect": "7C", "replace": "EB"
+    }
+  ]
+}

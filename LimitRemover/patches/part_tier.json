@@ -1,0 +1,23 @@
+{
+  // Found with Ghidra in AITycoon-Win64-Shipping.exe (game build of 2026-12-18).
+  // A rack takes a part only if part.Tier <= rack.RackTier ("{0} needs a tier {1} rack"). The rule is two
+  // small functions (racks: 0x144d10dc0, a rack type that also limits part kinds: 0x144ff646a):
+  //   MOV EAX,[RCX+0x390]; CMP [RDX+0x2C],EAX; SETLE AL; RET
+  // SETLE AL (0F 9E C0) -> MOV AL,1; NOP (B0 01 90). The part kinds rule stays.
+  "patches": [
+    {
+      "name": "Any part tier in any rack",
+      "find":    "CC 8B 81 90 03 00 00 39 42 2C 0F 9E C0 C3",
+      "offset":  10,
+      "expect":  "0F 9E C0",
+      "replace": "B0 01 90"
+    },
+    {
+      "name": "Any part tier in any rack (second rack type)",
+      "find":    "C3 8B 81 90 03 00 00 39 42 2C 0F 9E C0 C3",
+      "offset":  10,
+      "expect":  "0F 9E C0",
+      "replace": "B0 01 90"
+    }
+  ]
+}

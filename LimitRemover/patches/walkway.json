@@ -1,0 +1,13 @@
+{
+  // Found with Ghidra in AITycoon-Win64-Shipping.exe (game build of 2026-12-18).
+  // Workstations need a free walkway to the seat ("Keep the walkway to {0} free", "No walkway to the seat",
+  // the reactor red zone): check 0x1451390b0 in the chain at 0x144e05310. JZ <fail> (74 5E) -> 2-byte NOP.
+  // Staff may not reach a seat you block. Delete this file to keep the rule.
+  "patches": [ {
+    "name": "No walkway rule for workstations",
+    "find":    "E8 ?? ?? ?? ?? 48 8D 4D E8 E8 ?? ?? ?? ?? 48 8B 4D E8 84 C0 74 5E 48 85 C9",
+    "offset":  20,
+    "expect":  "74 5E",
+    "replace": "66 90"
+  } ]
+}

@@ -1,0 +1,22 @@
+{
+  // "Too many racks picked": the server functions that start a project, a training run and a rack job refuse more
+  // than 64 picked racks (CMP dword [list+8],0x40 / JLE ok). The game's own "Frontier" size allows 96.
+  // JLE (7E) -> JMP (EB): always take the "ok" path.
+  "patches": [
+    {
+      "name": "No 64-rack cap (projects)",
+      "find":    "48 8B 94 24 00 01 00 00 83 7A 08 40 7E ?? 4C 8D 0D",
+      "offset":  12, "expect": "7E", "replace": "EB"
+    },
+    {
+      "name": "No 64-rack cap (second start)",
+      "find":    "48 8B 94 24 F0 00 00 00 83 7A 08 40 7E ?? 4C 8D 0D",
+      "offset":  12, "expect": "7E", "replace": "EB"
+    },
+    {
+      "name": "No 64-rack cap (third start)",
+      "find":    "83 7B 08 40 7E ?? 4C 8D 0D",
+      "offset":  4, "expect": "7E", "replace": "EB"
+    }
+  ]
+}

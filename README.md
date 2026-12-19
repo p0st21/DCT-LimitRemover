@@ -1,0 +1,68 @@
+# Limit Remover
+
+A mod for **DataCenter Tycoon** that removes build limits and raises the game's caps.
+
+> **Status: not yet tested in the game.** Version 0.1.0 is built from an analysis of the game's code and data, but no
+> limit has been confirmed removed in play. Back up your saves before you try it.
+
+## What it does
+
+| Limit in the game | With the mod | Setting |
+|---|---|---|
+| "Outside of the build area" | Build anywhere | `build_zone` (on) |
+| "Too far away" when building | Reach of up to 500 m | `reach_m` (30 m) |
+| "Needs solid ground", "Ground is too steep" | Off | `ground` (on) |
+| "Space is blocked" | Off: things can be placed inside each other | `overlap` (**off**) |
+| "It needs a wall behind it" | Wall-hung things and wall shelves stand anywhere | `wall_rules` (**off**) |
+| Projects at once, racks per project size ("{0} projects use at most {1} racks"), racks per training run and Project AGI run, contracts, blades, blueprint slots of blades, points and length of a cable, junctions in a row, items per order, machines per bot | Multiplied | `caps` (on), `cap_factor` (10) |
+| "{0} unlocks at level {1}" for buildables, project sizes and model generations | Everything from level 1 | `unlock_all` (**off**) |
+
+**Hard-coded limits** (code patches, see below):
+
+| Limit in the game | With the mod |
+|---|---|
+| "Too many racks picked": at most 64 racks for a project or run (the Frontier size alone allows 96) | No cap |
+| "That area is too big (at most 60 m a side)" when selling or copying an area | No cap |
+| "Too much for one blueprint": at most 160 things | No cap |
+| "The blueprint list is full": at most 200 blueprints | No cap |
+| Room for the service kit, the sockets, a free cell behind, room in front of the parcel station | Off |
+| "Can't stack here": at most 6 things in one stack (`stacking.json`) | No cap (the ceiling still stops a stack) |
+| "Keep {0} clear around the {1}", "Too close to another reactor", "Keep the freight dock clear", "Keep the parcel station clear", "Keep {0} clear" (`keep_clear.json`) | Off |
+| "Keep the walkway to {0} free", "No walkway to the seat" for workstations (`walkway.json`) | Off: staff may not reach a seat you block |
+| "{0} needs a tier {1} rack" (`part_tier.json`) | Any part fits any rack (a rack still only takes the kinds of part it has slots for) |
+
+## Requirements
+
+- DataCenter Tycoon (Steam, Windows)
+- [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) 4.0.0 or newer
+- [DCT ModKit](https://github.com/MajinBarx/DCTModKit) 0.8.4 or newer
+
+## Install
+
+**With the DCT Launcher:** drop the ZIP into the launcher's window.
+
+**By hand:** extract the ZIP into `DataCenter Tycoon\DCTMods`, so that `DCTMods\LimitRemover\mod.json` exists.
+Start the game. `ue4ss\UE4SS.log` shows `loaded LimitRemover`.
+
+**Hard-coded limits (optional):** the mod changes them with code patches in memory (never in the game's files). The
+ModKit only applies them if you add a line `LimitRemover` to `DCTMods\code_patches.txt`. Without that line, everything
+else still works. Each limit is its own patch file in `patches\`: delete a file to keep that limit.
+
+## Settings
+
+Change them in the launcher's settings window, or in `DCTMods\LimitRemover\config.json`, then restart the game.
+
+## Known limits
+
+- Some values are read by the game only when a save loads: load your save again after changing a setting.
+- `overlap` and `wall_rules` can give odd results (clipping, floating objects). That is why they are off by default.
+- Code patches can stop matching after a game update. The ModKit then skips them and writes the reason to the log.
+
+## Co-op
+
+Untested. Build rules are checked by the host, so the host needs the mod with the same settings; everybody should use
+the same version.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

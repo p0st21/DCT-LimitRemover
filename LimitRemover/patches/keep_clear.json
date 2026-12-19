@@ -1,0 +1,31 @@
+{
+  // Found with Ghidra in AITycoon-Win64-Shipping.exe (game build of 2026-12-18).
+  // The game's placement checks run one after another in 0x144e05310; each returns a message, and a
+  // non-empty message stops the placement. These patches ignore three of them:
+  //   keep-clear zones and reactor rings (0x144e05460): JZ <fail> (74 2F) -> 2-byte NOP
+  //   the freight dock (0x145138de0):                   JNZ <next> (75 33) -> JMP
+  //   parcel station and fixtures (0x144e06990):        JNZ <no problem> (0F 85) -> NOP; JMP, same target
+  "patches": [
+    {
+      "name": "No keep-clear zones or reactor spacing",
+      "find":    "E8 ?? ?? ?? ?? 48 8D 4D E8 E8 ?? ?? ?? ?? 48 8B 4D E8 84 C0 74 2F 48 85 C9",
+      "offset":  20,
+      "expect":  "74 2F",
+      "replace": "66 90"
+    },
+    {
+      "name": "No freight dock keep-clear",
+      "find":    "E8 ?? ?? ?? ?? 48 8D 4D E8 E8 ?? ?? ?? ?? 48 8B 4D E8 84 C0 75 33 48 89 0B",
+      "offset":  20,
+      "expect":  "75",
+      "replace": "EB"
+    },
+    {
+      "name": "No parcel station or fixture keep-clear",
+      "find":    "E8 ?? ?? ?? ?? 84 C0 0F 85 ?? ?? ?? ?? 48 89 B4 24 78 02 00 00",
+      "offset":  7,
+      "expect":  "0F 85",
+      "replace": "90 E9"
+    }
+  ]
+}
