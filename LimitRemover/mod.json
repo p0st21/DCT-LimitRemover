@@ -3,7 +3,7 @@
   "name": "Limit Remover",
   "version": "0.1.0",
   "author": "p0st21",
-  "description": "Removes build limits: build outside the build area, from further away and without solid ground and inside other objects; optionally without a wall and without level locks. Raises the game's caps: projects, racks per project and training run, contracts, blades, cable points, length and junctions, bots. With approval in code_patches.txt it also removes hard-coded limits: 64 racks per project, 60 m areas and the distance to them, 160 things per blueprint (recording and pasting), 640 cables per pasted blueprint, the paste distance, 200 blueprints, the game's 'Space is blocked' checks, the 6-high stack limit, the 8-level stack cap when selecting an area, rack tiers for parts, keep-clear zones (reactors, freight dock, parcel station, fixtures), the workstation walkway rule and the clearance rules (service kit room, sockets, free cell behind).",
+  "description": "Removes build limits: build outside the build area, from further away and without solid ground and inside other objects; optionally without a wall and without level locks. Raises the game's caps: projects, racks per project, training run and cloud contract, contracts, blades, cable points, length and junctions, bots, product slots, products per project manager, job candidates, token storage, bank loans, carry amounts. With approval in code_patches.txt it also removes hard-coded limits: 64 racks per project, 60 m areas and the distance to them, 160 things per blueprint (recording and pasting), 640 cables per pasted blueprint, the paste distance, 200 blueprints, the game's 'Space is blocked' checks, the 6-high stack limit, the 8-level stack cap when selecting an area, rack tiers for parts, keep-clear zones (reactors, freight dock, parcel station, fixtures), the workstation walkway rule and the clearance rules (service kit room, sockets, free cell behind).",
   "min_modkit": "0.8.4",
   "multiplayer": "any",
   "settings": [
@@ -16,12 +16,12 @@
     { "key": "wall_rules", "type": "bool", "default": false, "label": { "en": "No wall needed" },
       "help": { "en": "Wall-hung things and wall shelves can stand anywhere." } },
     { "key": "caps", "type": "bool", "default": true, "label": { "en": "Raise the game's caps" },
-      "help": { "en": "Projects at once, racks per project size and training run, contracts, blades, blueprints, cable points, length and junctions in a row, order size, bots." } },
+      "help": { "en": "Projects at once, racks per project size, training run and cloud contract, contracts, blades, blueprints, cable points, length and junctions in a row, order size, bots, product slots, products per project manager, spare blades. Always multiplied: job candidates, token storage, loans, carry amounts, restocks, mining racks, bot range." } },
     { "key": "cap_max", "type": "bool", "default": true, "label": { "en": "Caps to the maximum" },
       "help": { "en": "Sets the caps to 2,147,483,647 (cable length: 10,000 km) instead of multiplying them." } },
     { "key": "cap_factor", "type": "number", "default": 10, "min": 2, "max": 100, "step": 1, "unit": "x",
       "label": { "en": "Caps multiplied by (when not at the maximum)" } },
     { "key": "unlock_all", "type": "bool", "default": false, "label": { "en": "No level locks" },
-      "help": { "en": "Buildables, project sizes and model generations are available from level 1." } }
+      "help": { "en": "Buildables, project sizes, model generations and staff roles are available from level 1." } }
   ]
 }

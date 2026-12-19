@@ -15,7 +15,9 @@ A mod for **DataCenter Tycoon** that removes build limits and raises the game's 
 | "Space is blocked" from the build system | Off: things can be placed inside each other | `overlap` (**on**) |
 | "It needs a wall behind it" | Wall-hung things and wall shelves stand anywhere | `wall_rules` (**off**) |
 | Projects at once, racks per project size ("{0} projects use at most {1} racks"), racks per training run and Project AGI run, contracts, blades, blueprint slots of blades, points and length of a cable, junctions in a row, items per order, machines per bot | Set to 2,147,483,647 (cable length 10,000 km), or multiplied | `caps` (on), `cap_max` (on), `cap_factor` (10, used when `cap_max` is off) |
-| "{0} unlocks at level {1}" for buildables, project sizes and model generations | Everything from level 1 | `unlock_all` (**off**) |
+| Product slots (5 + 1 per level, at most 16), live products per project manager (2-9 by staff level), racks per cloud contract (3-6), spare blades kept (8) | Set to 2,147,483,647, or multiplied | `caps`, `cap_max`, `cap_factor` |
+| Product slots at level 1 (5), job candidates per role (2), token storage without drives (200,000), bank credit lines (up to $47M), how many of a supply item you carry (1-6), restock crates (10), racks with a coin (512), bot range (25 m) | Multiplied by `cap_factor`, also with `cap_max` (the game makes or lists this many things) | `caps`, `cap_factor` (10) |
+| "{0} unlocks at level {1}" for buildables, project sizes, model generations and staff roles | Everything from level 1 | `unlock_all` (**off**) |
 
 **Hard-coded limits** (code patches, see below):
 

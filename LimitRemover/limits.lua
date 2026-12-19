@@ -18,12 +18,21 @@ M.DEFAULTS = {
 M.ARRAY_CAPS = {
   { "sizes", "all:DCTProjectCatalog", "Sizes", "MaxRacks" },         -- "{0} projects use at most {1} racks"
   { "gens", "all:DCTModelCatalog", "Generations", "MaxRacks" },      -- "This training run uses at most {0} racks"
+  { "staff_levels", "settings:DCTStaffSettings", "Levels", "ManagedProducts" }, -- live products per project manager
+  { "cloud_kinds", "settings:DCTCloudSettings", "Kinds", "MaxRacks" }, -- racks per cloud contract
+}
+-- Arrays that are always multiplied by cap_factor, also with cap_max (money and things you carry).
+-- field nil: the array holds the numbers itself.
+M.ARRAY_FACTORS = {
+  { "loans", "settings:DCTLoanSettings", "CreditLines", nil },       -- "the bank lends up to {Line} at your level"
+  { "items", "settings:DCTSupplySettings", "Items", "MaxCarry" },    -- how many of a supply item you carry
 }
 -- Level requirements set to 1 by unlock_all.
 M.ARRAY_LEVELS = {
   { "unlocks", "all:DCTProgressionCatalog", "BuildableUnlocks", "Level" },
   { "sizes", "all:DCTProjectCatalog", "Sizes", "UnlockLevel" },
   { "gens", "all:DCTModelCatalog", "Generations", "RequiredLevel" },
+  { "roles", "settings:DCTStaffSettings", "Roles", "UnlockLevel" },  -- staff roles (researcher, ops manager, ...)
 }
 
 -- The largest value of an int32 property; MaxCableLength is a float in cm, so it gets 1e9 (10,000 km).
@@ -44,6 +53,21 @@ M.CAPS = {
   { "settings:DCTBotSettings", "MaxTargets", "machines per bot" },
   { "settings:DCTBotSettings", "HubMaxTargets", "machines per bot hub" },
   { "settings:DCTAgiSettings", "RunMaxRacks", "racks per Project AGI run" },
+  { "all:DCTProjectCatalog", "MaxProductSlots", "product slots (5 + 1 per level, at most 16)" },
+  { "settings:DCTBladeSettings", "MaxKeepSpares", "spare blades the ops manager keeps" },
+}
+
+-- Caps that are always multiplied by cap_factor, also with cap_max: the game makes or lists this many things,
+-- so the largest value could hang it. target, property, what it is.
+M.FACTOR_CAPS = {
+  { "all:DCTProjectCatalog", "ProductSlotsBase", "product slots at level 1" },
+  { "all:DCTProjectCatalog", "TokenStorageBuiltIn", "token storage without drives" },
+  { "all:DCTProjectCatalog", "TokenStorageMin", "smallest token storage" },
+  { "settings:DCTStaffSettings", "CandidatesPerRole", "job candidates per role" },
+  { "settings:DCTSupplySettings", "MaxRestockCrates", "crates per restock" },
+  { "settings:DCTSupplySettings", "MaxRestockTarget", "restock target" },
+  { "settings:DCTMiningSettings", "MaxRackEntries", "\"Too many racks with a coin of their own\"" },
+  { "settings:DCTBotSettings", "MaxRange", "bot range" },
 }
 
 local BUILD = "settings:/Script/BaquBuild.BaquBuildSettings"
@@ -102,6 +126,11 @@ function M.tweaks(cfg)
       add({ target = c[1], mul = { [c[2]] = cfg.cap_factor } })
     end
   end
+  if cfg.caps and cfg.cap_factor > 1 then
+    for _, c in ipairs(M.FACTOR_CAPS) do
+      add({ target = c[1], mul = { [c[2]] = cfg.cap_factor } })
+    end
+  end
   return t
 end
 
@@ -117,13 +146,15 @@ function M.array_tweaks(cfg, counts)
       local key, target, array, field = a[1], a[2], a[3], a[4]
       local vals = {}
       for i = 1, math.floor(tonumber(counts[key]) or 0) do
-        vals[string.format("%s[%d].%s", array, i, field)] = value
+        local path = field and string.format("%s[%d].%s", array, i, field) or string.format("%s[%d]", array, i)
+        vals[path] = value
       end
       if next(vals) then out[#out + 1] = { target = target, [op] = vals } end
     end
   end
   if cfg.caps and cfg.cap_max then per_entry(M.ARRAY_CAPS, "set", M.INT_MAX)
   elseif cfg.caps and cfg.cap_factor > 1 then per_entry(M.ARRAY_CAPS, "mul", cfg.cap_factor) end
+  if cfg.caps and cfg.cap_factor > 1 then per_entry(M.ARRAY_FACTORS, "mul", cfg.cap_factor) end
   if cfg.unlock_all then per_entry(M.ARRAY_LEVELS, "clamp", { 0, 1 }) end
   return out
 end
