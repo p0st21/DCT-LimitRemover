@@ -2,25 +2,26 @@
   // "That area is too big (at most 60 m a side)": selecting an area (to sell or copy) compares each side with a
   // constant 6000.0 cm (COMISD / JA too_big), once on the client and once on the server.
   // JA (0F 87) -> JO (0F 80): COMISD always clears the overflow flag, so the jump never fires.
+  // Both jumps are wildcards in "find" (0F ??): the X and Y patches share one pattern, and the X patch changes it.
   "patches": [
     {
       "name": "No area size cap, client X",
-      "find":    "F2 0F 10 15 ?? ?? ?? ?? 0F 54 C1 66 0F 2F C2 0F 87 ?? ?? ?? ?? F2 41 0F 10 46 08 F2 0F 5C 46 08 0F 54 C1 66 0F 2F C2 0F 87",
+      "find":    "F2 0F 10 15 ?? ?? ?? ?? 0F 54 C1 66 0F 2F C2 0F ?? ?? ?? ?? ?? F2 41 0F 10 46 08 F2 0F 5C 46 08 0F 54 C1 66 0F 2F C2 0F ??",
       "offset":  15, "expect": "0F 87", "replace": "0F 80"
     },
     {
       "name": "No area size cap, client Y",
-      "find":    "F2 0F 10 15 ?? ?? ?? ?? 0F 54 C1 66 0F 2F C2 0F 87 ?? ?? ?? ?? F2 41 0F 10 46 08 F2 0F 5C 46 08 0F 54 C1 66 0F 2F C2 0F 87",
+      "find":    "F2 0F 10 15 ?? ?? ?? ?? 0F 54 C1 66 0F 2F C2 0F ?? ?? ?? ?? ?? F2 41 0F 10 46 08 F2 0F 5C 46 08 0F 54 C1 66 0F 2F C2 0F ??",
       "offset":  39, "expect": "0F 87", "replace": "0F 80"
     },
     {
       "name": "No area size cap, server X",
-      "find":    "F2 0F 10 15 ?? ?? ?? ?? 0F 54 C1 66 0F 2F C2 0F 87 ?? ?? ?? ?? F2 41 0F 10 45 08 F2 41 0F 5C 44 24 08 0F 54 C1 66 0F 2F C2 0F 87",
+      "find":    "F2 0F 10 15 ?? ?? ?? ?? 0F 54 C1 66 0F 2F C2 0F ?? ?? ?? ?? ?? F2 41 0F 10 45 08 F2 41 0F 5C 44 24 08 0F 54 C1 66 0F 2F C2 0F ??",
       "offset":  15, "expect": "0F 87", "replace": "0F 80"
     },
     {
       "name": "No area size cap, server Y",
-      "find":    "F2 0F 10 15 ?? ?? ?? ?? 0F 54 C1 66 0F 2F C2 0F 87 ?? ?? ?? ?? F2 41 0F 10 45 08 F2 41 0F 5C 44 24 08 0F 54 C1 66 0F 2F C2 0F 87",
+      "find":    "F2 0F 10 15 ?? ?? ?? ?? 0F 54 C1 66 0F 2F C2 0F ?? ?? ?? ?? ?? F2 41 0F 10 45 08 F2 41 0F 5C 44 24 08 0F 54 C1 66 0F 2F C2 0F ??",
       "offset":  41, "expect": "0F 87", "replace": "0F 80"
     }
   ]
