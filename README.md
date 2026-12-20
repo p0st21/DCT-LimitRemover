@@ -2,8 +2,8 @@
 
 A mod for **DataCenter Tycoon** that removes build limits and raises the game's caps.
 
-> **Status: not yet tested in the game.** Version 0.1.0 is built from an analysis of the game's code and data, but no
-> limit has been confirmed removed in play. Back up your saves before you try it.
+> **Status: early test version.** Checked in the game (single player): the mod loads, all 27 code patches apply and the
+> caps take their new values. Most removed limits have not been tried in play yet. Back up your saves before you try it.
 
 ## What it does
 
